@@ -9,13 +9,11 @@ public class ReportCard {
     }
 
     public void generate(){
-        ArrayList<CourseGrade> grades = student.getCourseGrades();
-        Collections.sort(grades);
-        for(CourseGrade grade: grades){
-            String courseName = grade.getCourseName();
-            double marks = grade.getMarks();
-            String gradeLetter = student.getGradeCalculator().calculateGrade(marks);
-            System.out.println("Course name is "+ courseName + " with marks of "+ marks + " with the grade of "+ gradeLetter);
-        }
+        student.getCourseGrades().stream().sorted().map(courseGrade -> "Course name is " + courseGrade.getCourseName() +
+                " with marks of " + courseGrade.getMarks() +
+                " with the grade of " +
+                student.getGradeCalculator()
+                        .calculateGrade(courseGrade.getMarks()))
+                .forEach(System.out::println);
     }
 }
